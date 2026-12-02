@@ -424,7 +424,7 @@ export const requestMoveVelocity = (crowd: Crowd, agentId: string, velocity: Vec
     vec3.copy(agent.targetPosition, velocity);
     agent.targetState = AgentTargetState.VELOCITY;
     agent.targetReplan = false;
-    agent.targetRef = INVALID_NODE_REF;
+    agent.targetRef = null;
 
     return true;
 };
