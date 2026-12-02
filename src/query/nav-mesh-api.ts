@@ -534,7 +534,7 @@ export const findNearestPoly = (
     queryFilter: QueryFilter,
 ): FindNearestPolyResult => {
     result.success = false;
-    result.nodeRef = 0;
+    result.nodeRef = INVALID_NODE_REF;
     vec3.copy(result.position, center);
 
     // get bounds for the query

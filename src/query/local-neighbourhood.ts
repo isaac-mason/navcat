@@ -12,7 +12,7 @@ import {
     type SearchNode,
     type SearchNodePool,
 } from './nav-mesh-search';
-import { getNodeRefIndex, getNodeRefType, type NodeRef, NodeType } from './node';
+import { getNodeRefIndex, getNodeRefType, INVALID_NODE_REF, type NodeRef, NodeType } from './node';
 import { getPolyRefTile } from './poly-ref-tile';
 import type { QueryFilter } from './nav-mesh-api';
 
@@ -126,7 +126,7 @@ export const findLocalNeighbourhood = (
 
         for (const linkIndex of node.links) {
             const link = navMesh.links[linkIndex];
-            if (!link || !link.toNodeRef) continue;
+            if (!link || link.toNodeRef === INVALID_NODE_REF) continue;
 
             const neighbourRef = link.toNodeRef;
 
@@ -287,7 +287,7 @@ export const getPolyWallSegments = (
                 const link = navMesh.links[linkIndex];
                 if (!link || link.edge !== j) continue;
 
-                if (link.toNodeRef) {
+                if (link.toNodeRef !== INVALID_NODE_REF) {
                     if (getPolyRefTile(navMesh, link.toNodeRef)) {
                         if (filter.passFilter(link.toNodeRef, navMesh)) {
                             insertInterval(intervals, link.bmin, link.bmax, link.toNodeRef);
@@ -335,7 +335,7 @@ export const getPolyWallSegments = (
 
         for (let k = 1; k < intervals.length; ++k) {
             // portal segment
-            if (includePortals && intervals[k].nodeRef) {
+            if (includePortals && intervals[k].nodeRef !== null) {
                 const tmin = intervals[k].tmin / 255.0;
                 const tmax = intervals[k].tmax / 255.0;
 

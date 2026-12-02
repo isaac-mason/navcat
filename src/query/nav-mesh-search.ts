@@ -708,7 +708,7 @@ const searchNodePath = (
                             grandparentNode.position,
                             neighbourSearchNode.position,
                             filter,
-                            grandparentNode.parentNodeRef ?? 0, // pass the great-grandparent for accurate cost calculations
+                            grandparentNode.parentNodeRef ?? INVALID_NODE_REF, // pass the great-grandparent for accurate cost calculations
                         );
 
                         // if the raycast didn't hit anything, we can take the shortcut
@@ -844,8 +844,8 @@ export type SlicedNodePathQuery = {
  */
 export const createSlicedNodePathQuery = (): SlicedNodePathQuery => ({
     status: SlicedFindNodePathStatusFlags.NOT_INITIALIZED,
-    startNodeRef: 0,
-    endNodeRef: 0,
+    startNodeRef: INVALID_NODE_REF,
+    endNodeRef: INVALID_NODE_REF,
     startPosition: [0, 0, 0],
     endPosition: [0, 0, 0],
     filter: DEFAULT_QUERY_FILTER,
@@ -2007,7 +2007,7 @@ export type FindRandomPointResult = {
 export const findRandomPoint = (navMesh: NavMesh, filter: QueryFilter, rand: () => number): FindRandomPointResult => {
     const result: FindRandomPointResult = {
         success: false,
-        nodeRef: 0,
+        nodeRef: INVALID_NODE_REF,
         position: [0, 0, 0],
     };
 
@@ -2065,7 +2065,7 @@ export const findRandomPoint = (navMesh: NavMesh, filter: QueryFilter, rand: () 
         }
     }
 
-    if (!selectedPoly || !selectedPolyRef) {
+    if (!selectedPoly || selectedPolyRef === null) {
         return result;
     }
 
@@ -2141,7 +2141,7 @@ export const findRandomPointAroundCircle = (
 ): FindRandomPointAroundCircleResult => {
     const result: FindRandomPointAroundCircleResult = {
         success: false,
-        nodeRef: 0,
+        nodeRef: INVALID_NODE_REF,
         position: [0, 0, 0],
     };
 
@@ -2305,7 +2305,7 @@ export const findRandomPointAroundCircle = (
         }
     }
 
-    if (!randomPoly || !randomTile || !randomPolyRef) {
+    if (!randomPoly || !randomTile || randomPolyRef === null) {
         return result;
     }
 

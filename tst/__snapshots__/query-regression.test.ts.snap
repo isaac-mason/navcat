@@ -20,7 +20,7 @@ exports[`query regression > navmesh under test 1`] = `
 }
 `;
 
-exports[`query regression > nearest poly, closest points and queryPolygons 1`] = `"73be6818/32513"`;
+exports[`query regression > nearest poly, closest points and queryPolygons 1`] = `"fe8e6818/32513"`;
 
 exports[`query regression > raycast and moveAlongSurface 1`] = `"b06beec4/6463"`;
 
