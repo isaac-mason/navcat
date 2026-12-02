@@ -21,7 +21,7 @@ export const mergePositionsAndIndices = (
             const key = `${x}_${y}_${z}`;
             let idx = positionToIndex[key];
 
-            if (!idx) {
+            if (idx === undefined) {
                 positionToIndex[key] = idx = indexCounter;
                 mergedPositions.push(x, y, z);
                 indexCounter++;
