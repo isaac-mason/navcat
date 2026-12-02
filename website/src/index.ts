@@ -547,7 +547,7 @@ const updateAgentVisuals = (_agentId: string, agent: crowd.Agent, visuals: Agent
             const direction = vec3.normalize([0, 0, 0], agent.velocity);
             const targetAngle = Math.atan2(direction[0], direction[2]);
             visuals.targetRotation = targetAngle;
-        } else if (agent.targetRef) {
+        } else if (agent.targetRef !== null) {
             const targetDirection = vec3.subtract([0, 0, 0], agent.targetPosition, agent.position);
             const targetDistance = vec3.length(targetDirection);
 

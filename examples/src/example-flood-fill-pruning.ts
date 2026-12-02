@@ -369,7 +369,7 @@ function onMouseClick(event: MouseEvent) {
     raycaster.setFromCamera(mouse, camera);
 
     const clickedPolyRef = findClickedPolygon(raycaster);
-    if (!clickedPolyRef) return;
+    if (clickedPolyRef === null) return;
 
     // the full navmesh stays put so you can keep clicking around to re-seed
     const navMesh = currentResult.navMesh;

@@ -850,10 +850,10 @@ const updateSelectedAgentsInfo = () => {
         html += `<div style="color: #ccc;">Velocity: ${velLength.toFixed(2)} m/s</div>`;
 
         // Current poly
-        html += `<div style="color: #ccc;">Poly: ${agent.corridor.path[0] || 'none'}</div>`;
+        html += `<div style="color: #ccc;">Poly: ${agent.corridor.path[0] ?? 'none'}</div>`;
 
         // Target poly
-        if (agent.targetRef) {
+        if (agent.targetRef !== null) {
             html += `<div style="color: #ccc;">Target Poly: ${agent.targetRef}</div>`;
         }
 
