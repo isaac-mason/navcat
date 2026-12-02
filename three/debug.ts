@@ -42,7 +42,7 @@ const primitiveToThreeJS = (primitive: DebugPrimitive): { object: THREE.Object3D
             const material = new THREE.MeshBasicMaterial({
                 vertexColors: true,
                 transparent: triPrimitive.transparent || false,
-                opacity: triPrimitive.opacity || 1.0,
+                opacity: triPrimitive.opacity ?? 1.0,
                 side: triPrimitive.doubleSided ? THREE.DoubleSide : THREE.FrontSide,
             });
 
@@ -73,8 +73,8 @@ const primitiveToThreeJS = (primitive: DebugPrimitive): { object: THREE.Object3D
             const material = new THREE.LineBasicMaterial({
                 vertexColors: true,
                 transparent: linePrimitive.transparent || false,
-                opacity: linePrimitive.opacity || 1.0,
-                linewidth: linePrimitive.lineWidth || 1.0,
+                opacity: linePrimitive.opacity ?? 1.0,
+                linewidth: linePrimitive.lineWidth ?? 1.0,
             });
 
             const lines = new THREE.LineSegments(geometry, material);
@@ -107,13 +107,13 @@ const primitiveToThreeJS = (primitive: DebugPrimitive): { object: THREE.Object3D
                 const material = new THREE.MeshBasicMaterial({
                     vertexColors: true,
                     transparent: pointPrimitive.transparent || false,
-                    opacity: pointPrimitive.opacity || 1.0,
+                    opacity: pointPrimitive.opacity ?? 1.0,
                 });
 
                 const instancedMesh = new THREE.InstancedMesh(sphereGeometry, material, numPoints);
 
                 const matrix = new THREE.Matrix4();
-                const baseSize = pointPrimitive.size || 1.0;
+                const baseSize = pointPrimitive.size ?? 1.0;
 
                 for (let i = 0; i < numPoints; i++) {
                     const x = pointPrimitive.positions[i * 3];
@@ -170,7 +170,7 @@ const primitiveToThreeJS = (primitive: DebugPrimitive): { object: THREE.Object3D
                 const material = new THREE.MeshBasicMaterial({
                     vertexColors: true,
                     transparent: boxPrimitive.transparent || false,
-                    opacity: boxPrimitive.opacity || 1.0,
+                    opacity: boxPrimitive.opacity ?? 1.0,
                 });
 
                 const instancedMesh = new THREE.InstancedMesh(boxGeometry, material, numBoxes);
