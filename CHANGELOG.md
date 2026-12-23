@@ -2,7 +2,8 @@
 
 ## 0.5.0 (Unreleased)
 
-- feat: replace `mathcat` dependency with the API-compatible `math` package
+- feat: replace `mathcat` dependency with the mostly API-compatible `math` package (`^0.2.0`)
+  - euler orders are now `EulerOrder.XYZ` rather than `'xyz'`
 - feat: replace TypeScript enums with `as const` objects so they can be better tree-shaken
   - each keeps a same-named type, so `NodeType.POLY` and `flags: NodeType` work as before
   - enum members are no longer types: use `typeof DebugPrimitiveType.Triangles` in place of `DebugPrimitiveType.Triangles`
