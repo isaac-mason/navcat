@@ -3,7 +3,7 @@
 ## 0.5.0 (Unreleased)
 
 - feat: replace `mathcat` dependency with the mostly API-compatible `math` package (`^0.2.0`)
-  - euler orders are now `EulerOrder.XYZ` rather than `'xyz'`
+  - navcat's own api takes no euler angles, but if you use `mathcat` alongside navcat and move to `math` too: euler orders are now `EulerOrder.XYZ` rather than `'xyz'`, and shapes such as `box3` are imported from `math/shapes`
 - feat: replace TypeScript enums with `as const` objects so they can be better tree-shaken
   - each keeps a same-named type, so `NodeType.POLY` and `flags: NodeType` work as before
   - enum members are no longer types: use `typeof DebugPrimitiveType.Triangles` in place of `DebugPrimitiveType.Triangles`
@@ -14,6 +14,11 @@
 - feat: flatten the tile BV tree into flat number arrays: `NavMeshTileBvTree.nodes` is replaced by `bounds` (6 numbers per node, min xyz then max xyz) and `indices` (the poly index for a leaf, or the negated escape index for an internal node)
   - nav meshes serialized with an earlier version need to be rebuilt. generally there is no guarantee for serialized structures to remain compatible across versions. if you need this guarantee, you must create your own format!
 - fix(moveAlongSurface): ignore off-mesh links when finding wall edges
+- fix: a node ref of 0 is a valid ref, and is no longer treated as missing
+  - `findNearestPoly`, `findRandomPoint` and `findRandomPointAroundCircle` give `INVALID_NODE_REF` (-1) rather than 0 when they find nothing: check `result.success`, or compare with `INVALID_NODE_REF`, instead of testing whether the ref is truthy
+- fix(crowd): `requestMoveVelocity` sets the agent's `targetRef` to `null` rather than `INVALID_NODE_REF`
+- fix(blocks): `mergePositionsAndIndices` merges duplicates of the first vertex
+- fix(three): debug helpers respect an opacity, size or line width of 0
 - perf: faster queries, with identical results
   - findNearestPoly walks the BV tree in order and skips nodes no nearer than the nearest poly found so far
   - queryPolygons looks up tile columns without allocating
