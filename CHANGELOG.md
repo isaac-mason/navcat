@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## 0.5.0 (Unreleased)
+## 0.5.0
 
 - feat: replace `mathcat` dependency with the mostly API-compatible `math` package (`^0.2.0`)
   - navcat's own api takes no euler angles, but if you use `mathcat` alongside navcat and move to `math` too: euler orders are now `EulerOrder.XYZ` rather than `'xyz'`, and shapes such as `box3` are imported from `math/shapes`
