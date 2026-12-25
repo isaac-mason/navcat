@@ -2558,6 +2558,7 @@ Both three-pathfinding (for three.js) and yuka provide navigation mesh querying 
 **Used in**
 
 - [manablade.com](https://manablade.com)
+- [Downpour - F2P Browser FPS](https://downpour.mavonengine.com)
 - ... add your project!
 
 **WebGameDev Discord**
